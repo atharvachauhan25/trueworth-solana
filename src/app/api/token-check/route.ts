@@ -183,7 +183,17 @@ function parsePoolSummaries(
     };
   });
 
-  return summaries.sort((a, b) => b.reserveInUsd - a.reserveInUsd);
+  return summaries.sort((a, b) => {
+    const aIsBase = a.baseTokenAddress === queriedAddress && a.reserveInUsd >= 10_000 ? 1 : 0;
+    const bIsBase = b.baseTokenAddress === queriedAddress && b.reserveInUsd >= 10_000 ? 1 : 0;
+    if (aIsBase !== bIsBase) return bIsBase - aIsBase;
+
+    const aMature = (a.ageDays === null || a.ageDays >= 3) && (a.volume24hUsd ?? 0) >= 1_000 ? 1 : 0;
+    const bMature = (b.ageDays === null || b.ageDays >= 3) && (b.volume24hUsd ?? 0) >= 1_000 ? 1 : 0;
+    if (aMature !== bMature) return bMature - aMature;
+
+    return b.reserveInUsd - a.reserveInUsd;
+  });
 }
 
 export async function GET(req: NextRequest) {
