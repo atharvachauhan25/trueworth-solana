@@ -72,6 +72,7 @@ export interface ComputeDerivedAnalysisInput {
   onChain: OnChainMintAnalysis | null;
   coingeckoMeta: {
     gtVerified: boolean;
+    holdersCount: number | null;
     isHoneypot: string | boolean | null;
     coingeckoTop10Pct: number | null;
     coingeckoMintAuthority: string | null;
@@ -96,7 +97,7 @@ export function computeDerivedAnalysis(
   const isWrappedSol = mintAddress === WRAPPED_SOL_MINT;
   const topPoolReserveUsd = topPool ? topPool.reserveInUsd : null;
 
-  // Determine token amount to simulate: use caller's amount, or default to ~$1,000 position
+  // Determine token amount to simulate: use caller's amount, or default to ~$100 position
   let simulatedTokenAmount = 1;
   let isDefaultReferenceAmount = false;
   if (requestedAmount !== null && requestedAmount > 0) {
@@ -105,8 +106,8 @@ export function computeDerivedAnalysis(
     isDefaultReferenceAmount = true;
     simulatedTokenAmount =
       spotPriceUsd !== null && spotPriceUsd > 0
-        ? Number((1000 / spotPriceUsd).toPrecision(6))
-        : 1000;
+        ? Number((100 / spotPriceUsd).toPrecision(6))
+        : 100;
   }
 
   let paperValueUsd: number | null = null;
@@ -271,11 +272,24 @@ export function computeDerivedAnalysis(
   }
 
   // 5. Holder concentration checks (skip for Wrapped SOL where supply != native SOL)
+  const isBlueChipRenounced =
+    coingeckoMeta.gtVerified &&
+    (coingeckoMeta.holdersCount ?? 0) >= 50_000 &&
+    topPoolReserveUsd !== null &&
+    topPoolReserveUsd >= 500_000 &&
+    !hasMintAuthority &&
+    !hasFreezeAuthority;
+
   if (!isWrappedSol) {
     const top10Pct =
       onChain?.top10ConcentrationPct ?? coingeckoMeta.coingeckoTop10Pct;
     if (top10Pct !== null) {
-      if (top10Pct >= 80) {
+      if (isBlueChipRenounced && top10Pct > 50) {
+        // Informational note only for established, verified, renounced tokens (e.g., JUP)
+        reasons.push(
+          `Top 10 accounts hold ${top10Pct.toFixed(1)}% of supply — typical for widely held tokens due to exchange custody, staking contracts, and DEX liquidity pools.`
+        );
+      } else if (top10Pct >= 80) {
         verdict = escalateVerdict(verdict, "HIGH_RISK");
         reasons.push(
           `Top 10 accounts hold ${top10Pct.toFixed(1)}% of total supply — extreme holder concentration.`

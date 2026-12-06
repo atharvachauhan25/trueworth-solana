@@ -418,6 +418,7 @@ export async function GET(req: NextRequest) {
     onChain: onChainResult.analysis,
     coingeckoMeta: {
       gtVerified: metadata.gtVerified,
+      holdersCount: metadata.holdersCount,
       isHoneypot: metadata.isHoneypot,
       coingeckoTop10Pct: metadata.coingeckoTop10Pct,
       coingeckoMintAuthority: metadata.coingeckoMintAuthority,
