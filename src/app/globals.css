@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #09090b;
+  --foreground: #fafafa;
 }
 
 body {
@@ -10,6 +10,17 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     sans-serif;
+  background-image: radial-gradient(
+      ellipse 80% 45% at 50% -12%,
+      rgba(16, 185, 129, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 35% at 85% 5%,
+      rgba(148, 163, 184, 0.08),
+      transparent 65%
+    );
+  background-repeat: no-repeat;
 }
 
 h1,
@@ -21,27 +32,61 @@ h4,
     system-ui, sans-serif;
 }
 
-/* Harmonize Solana Wallet Adapter button with the crisp light fintech theme */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Harmonize Solana Wallet Adapter button & modal with dark obsidian theme */
 .trueworth-wallet-wrap .wallet-adapter-button {
-  background-color: #0f172a !important;
-  color: #ffffff !important;
+  background-color: #141418 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   border-radius: 0.75rem !important;
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 0.875rem !important;
+  font-size: 0.8125rem !important;
   font-weight: 600 !important;
-  height: 2.5rem !important;
-  padding: 0 1rem !important;
-  transition: background-color 150ms ease, transform 150ms ease !important;
+  height: 2.375rem !important;
+  padding: 0 0.95rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    box-shadow 150ms ease !important;
 }
 
 .trueworth-wallet-wrap .wallet-adapter-button:hover:not([disabled]) {
-  background-color: #1e293b !important;
+  background-color: #1c1c22 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
 .trueworth-wallet-wrap .wallet-adapter-button-trigger {
-  background-color: #059669 !important;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #041e14 !important;
+  border: 1px solid rgba(52, 211, 153, 0.4) !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
 }
 
 .trueworth-wallet-wrap .wallet-adapter-button-trigger:hover:not([disabled]) {
-  background-color: #047857 !important;
+  background: linear-gradient(135deg, #34d399, #10b981) !important;
+}
+
+.wallet-adapter-dropdown-list {
+  background-color: #141418 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.875rem !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65) !important;
+}
+
+.wallet-adapter-dropdown-list-item {
+  color: #e4e4e7 !important;
+  border-radius: 0.5rem !important;
+}
+
+.wallet-adapter-dropdown-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background-color: #111114 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 1.25rem !important;
 }

@@ -33,7 +33,7 @@ export function TokenAvatar({
     return (
       <span
         aria-hidden="true"
-        className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-slate-100 border border-slate-200 font-semibold text-slate-700`}
+        className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-zinc-800 border border-white/10 font-semibold text-zinc-200`}
       >
         {fallbackText || "?"}
       </span>
@@ -46,7 +46,7 @@ export function TokenAvatar({
       src={validUrl}
       alt={symbol ? `${symbol} icon` : "Token icon"}
       onError={() => setFailed(true)}
-      className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover bg-slate-100 border border-slate-200`}
+      className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover bg-zinc-900 border border-white/10`}
     />
   );
 }

@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { formatUsd, formatUsdCompact } from "@/lib/format";
 import { WRAPPED_SOL_MINT_CLIENT } from "@/lib/constants";
@@ -82,7 +87,11 @@ export function TrueWorthApp() {
         ),
       ]);
 
-      if (!cancelled && discoverRes.status === "fulfilled" && discoverRes.value.ok) {
+      if (
+        !cancelled &&
+        discoverRes.status === "fulfilled" &&
+        discoverRes.value.ok
+      ) {
         try {
           const json = (await discoverRes.value.json()) as DiscoverResponse;
           if (!cancelled) setDiscover(json);
@@ -152,20 +161,24 @@ export function TrueWorthApp() {
     : [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div className="min-h-screen flex flex-col text-zinc-100">
+      {/* Minimal Obsidian Top Header */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#09090b]/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-9 w-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-zinc-950 flex items-center justify-center font-bold text-sm shadow-[0_0_20px_rgba(16,185,129,0.3)]">
               TW
             </div>
-            <div>
-              <span className="font-display font-bold text-lg tracking-tight text-slate-900">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="font-display font-bold text-lg tracking-tight text-white">
                 TrueWorth
               </span>
-              <span className="hidden sm:inline-block text-xs text-slate-500 ml-2.5 border-l border-slate-200 pl-2.5">
-                Plain-English Solana Token &amp; Cash-Out Checker
+              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                </span>
+                Live Solana &amp; CoinGecko Feed
               </span>
             </div>
           </div>
@@ -174,89 +187,102 @@ export function TrueWorthApp() {
             {mounted ? (
               <WalletMultiButton />
             ) : (
-              <div className="h-10 w-36 rounded-xl bg-slate-200/70 animate-pulse" />
+              <div className="h-9 w-36 rounded-xl bg-white/[0.06] animate-pulse" />
             )}
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-        {/* Hero & Search Card */}
-        <section className="rounded-3xl border border-slate-200/90 bg-white shadow-sm p-6 sm:p-8 space-y-6">
-          <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
-              No jargon · Live Solana RPC + DEX Liquidity Check
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              See what your Solana token is{" "}
-              <span className="text-emerald-600">really worth</span> if you cash
-              out today.
+      {/* Main Container */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
+        {/* Hero Headline + Command-Palette Search */}
+        <section className="space-y-6">
+          <div className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              Plain-English Solana Token &amp; Cash-Out Checker
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.12]">
+              Know your token&apos;s{" "}
+              <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent">
+                real cash-out value
+              </span>{" "}
+              before you trade.
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Wallets show &ldquo;paper value&rdquo; using spot price—even when
-              a pool is too shallow to sell. Check real cash-out slippage and
-              plain-English safety risks in one click.
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+              Wallets price tokens at the last trade—even when pools are too
+              thin to exit. Check real AMM slippage, live mint/freeze controls,
+              and 7-day trend in one command.
             </p>
           </div>
 
+          {/* Floating Command-Bar Search Input */}
           <form
             onSubmit={handleSubmit}
-            className="grid grid-cols-1 md:grid-cols-12 gap-3"
+            className="rounded-2xl border border-white/[0.11] bg-[#141418]/90 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_48px_rgba(0,0,0,0.45)] p-2.5 sm:p-3"
           >
-            <div className="md:col-span-6">
-              <label
-                htmlFor="mint-address"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                Solana Token Address
-              </label>
-              <input
-                id="mint-address"
-                type="text"
-                required
-                value={addressInput}
-                onChange={(e) => setAddressInput(e.target.value)}
-                placeholder="Paste any Solana token address..."
-                className="w-full h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 font-mono"
-              />
-            </div>
+            <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+              <div className="flex-1 flex items-center gap-3 rounded-xl bg-[#0b0b0e] border border-white/[0.07] px-3.5 h-12 focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/15 transition">
+                <svg
+                  className="h-4 w-4 shrink-0 text-zinc-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <label htmlFor="mint-address" className="sr-only">
+                  Solana token mint address
+                </label>
+                <input
+                  id="mint-address"
+                  type="text"
+                  required
+                  value={addressInput}
+                  onChange={(e) => setAddressInput(e.target.value)}
+                  placeholder="Paste any Solana token address..."
+                  className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none font-mono"
+                />
+              </div>
 
-            <div className="md:col-span-3">
-              <label
-                htmlFor="token-amount"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                How many tokens do you hold?
-              </label>
-              <input
-                id="token-amount"
-                type="number"
-                step="any"
-                min="0"
-                value={amountInput}
-                onChange={(e) => setAmountInput(e.target.value)}
-                placeholder="Optional (~$100 default)"
-                className="w-full h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
-              />
-            </div>
+              <div className="md:w-52 flex items-center gap-2 rounded-xl bg-[#0b0b0e] border border-white/[0.07] px-3.5 h-12 focus-within:border-emerald-500/50 focus-within:ring-2 focus-within:ring-emerald-500/15 transition">
+                <span className="text-[11px] font-medium text-zinc-500 shrink-0">
+                  Qty
+                </span>
+                <label htmlFor="token-amount" className="sr-only">
+                  How many tokens do you hold
+                </label>
+                <input
+                  id="token-amount"
+                  type="number"
+                  step="any"
+                  min="0"
+                  value={amountInput}
+                  onChange={(e) => setAmountInput(e.target.value)}
+                  placeholder="~$100 default"
+                  className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none tabular-nums"
+                />
+              </div>
 
-            <div className="md:col-span-3 flex items-end">
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition disabled:opacity-60 cursor-pointer"
+                className="h-12 px-6 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-zinc-950 font-semibold text-sm shadow-[0_0_24px_rgba(16,185,129,0.28)] transition disabled:opacity-60 cursor-pointer shrink-0"
               >
                 {loading ? "Checking..." : "Check TrueWorth"}
               </button>
             </div>
           </form>
 
-          {/* 1-Click Try-It Chips */}
-          <div className="space-y-2.5 pt-1">
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span className="font-semibold text-slate-700">
-                Try a token in 1 click (Popular &amp; Trending on Solana):
+          {/* Sleek Try-It Pill Chips */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between text-xs text-zinc-500">
+              <span className="font-medium text-zinc-400">
+                Quick Try · Blue-Chips &amp; Trending Solana Pools
               </span>
               {discoverLoading && <span>Loading live pools...</span>}
             </div>
@@ -271,8 +297,8 @@ export function TrueWorthApp() {
                     onClick={() => handleTryToken(tok)}
                     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                       isSelected
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-800 shadow-xs"
-                        : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700"
+                        ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.16)]"
+                        : "border-white/[0.08] bg-[#111114] hover:bg-[#19191f] hover:border-white/15 text-zinc-300"
                     }`}
                   >
                     <TokenAvatar
@@ -281,19 +307,21 @@ export function TrueWorthApp() {
                       name={tok.name}
                       size="sm"
                     />
-                    <span className="font-semibold">{tok.symbol}</span>
+                    <span className="font-semibold text-zinc-100">
+                      {tok.symbol}
+                    </span>
                     {tok.priceUsd !== null && (
-                      <span className="text-slate-500">
+                      <span className="text-zinc-400 tabular-nums">
                         {formatUsd(tok.priceUsd)}
                       </span>
                     )}
                     {tok.reserveInUsd !== null && !tok.isDefault && (
-                      <span className="hidden sm:inline text-[11px] text-slate-400">
-                        · {formatUsdCompact(tok.reserveInUsd)} liq
+                      <span className="hidden sm:inline text-[11px] text-zinc-500 tabular-nums">
+                        · {formatUsdCompact(tok.reserveInUsd)}
                       </span>
                     )}
                     {!tok.isDefault && (
-                      <span className="rounded bg-slate-200/80 px-1.5 py-0.2 text-[10px] font-semibold text-slate-600">
+                      <span className="rounded-full bg-white/[0.06] border border-white/[0.08] px-1.5 py-0.2 text-[10px] font-semibold text-zinc-400">
                         Trending
                       </span>
                     )}
@@ -311,23 +339,36 @@ export function TrueWorthApp() {
         {error && (
           <div
             role="alert"
-            className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800"
+            className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-5 py-4 text-sm text-rose-300"
           >
-            <strong className="font-semibold">Could not complete check: </strong>
+            <strong className="font-semibold text-rose-200">
+              Could not complete check:{" "}
+            </strong>
             {error}
           </div>
         )}
 
-        {/* Loading Skeleton */}
+        {/* Loading Bento Skeleton */}
         {loading && !result && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 animate-pulse">
-            <div className="h-80 rounded-2xl bg-white border border-slate-200" />
-            <div className="h-80 rounded-2xl bg-white border border-slate-200" />
-            <div className="h-80 rounded-2xl bg-white border border-slate-200" />
+          <div className="space-y-4 animate-pulse">
+            <div className="h-20 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div className="lg:col-span-8 grid grid-cols-2 xl:grid-cols-4 gap-4">
+                <div className="h-32 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+                <div className="h-32 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+                <div className="h-32 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+                <div className="h-32 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+              </div>
+              <div className="lg:col-span-4 h-32 rounded-2xl bg-[#141418] border border-white/[0.09]" />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div className="lg:col-span-8 h-80 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+              <div className="lg:col-span-4 h-80 rounded-2xl bg-[#111114] border border-white/[0.07]" />
+            </div>
           </div>
         )}
 
-        {/* Main 3-Card Results View */}
+        {/* Main Bento Results */}
         {result && (
           <div className={loading ? "opacity-60 transition-opacity" : ""}>
             <TokenResultCards result={result} />
@@ -335,31 +376,31 @@ export function TrueWorthApp() {
         )}
       </main>
 
-      {/* Footer with Mandatory Attribution & Disclaimer */}
-      <footer className="border-t border-slate-200/80 bg-white mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      {/* Dark Footer with Mandatory Attribution & Disclaimer */}
+      <footer className="border-t border-white/[0.08] bg-[#09090b] mt-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-700">TrueWorth</span>
-            <span>·</span>
+            <span className="font-semibold text-zinc-300">TrueWorth</span>
+            <span className="text-zinc-700">·</span>
             <a
               href="https://www.coingecko.com/en/api/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-slate-300 hover:text-slate-900"
+              className="underline decoration-zinc-700 underline-offset-2 hover:text-zinc-200 transition"
             >
               Powered by CoinGecko API
             </a>
-            <span>·</span>
+            <span className="text-zinc-700">·</span>
             <a
               href="https://www.geckoterminal.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-slate-300 hover:text-slate-900"
+              className="underline decoration-zinc-700 underline-offset-2 hover:text-zinc-200 transition"
             >
               On-chain data provided by GeckoTerminal
             </a>
           </div>
-          <p className="text-center sm:text-right text-slate-400">
+          <p className="text-center sm:text-right text-zinc-500">
             Cash-out estimates and safety verdicts are TrueWorth&apos;s own
             calculations—not CoinGecko scores and not financial advice.
           </p>

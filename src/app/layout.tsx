@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="antialiased bg-[#f8fafc] text-slate-900 min-h-screen">
+      <body className="antialiased bg-[#09090b] text-zinc-100 min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200">
         <SolanaProvider>{children}</SolanaProvider>
       </body>
     </html>
