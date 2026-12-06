@@ -75,13 +75,14 @@ All CoinGecko requests are made server-side through [`src/lib/coingecko.ts`](src
 
 ## Screenshots
 
-> Add hackathon demo screenshots in `docs/screenshots/` and link them below before submission.
+### 1. Command-Bar Search, Quick Try Chips & Blue-Chip Reality Check (`SOL` — `99/100 SAFE`)
+![TrueWorth Hero and SOL SAFE View](docs/screenshots/01-hero-sol-safe.png)
 
-1. **Hero Search & 1-Click Trending Tokens**  
-   `![TrueWorth Hero and 1-Click Discovery](docs/screenshots/hero-discover.png)`
-2. **Paper Value vs. Real Cash-Out & Exit Impact Bars**  
-   `![TrueWorth Cash-Out Reality Check](docs/screenshots/cashout-cards.png)`
-3. **Plain-English Safety Verdict & 7-Day Trend Sparkline**  
-   `![TrueWorth Safety Verdict and Sparkline](docs/screenshots/safety-verdict.png)`
-4. **Connected Wallet Companion (Phantom / Solflare)**  
-   `![TrueWorth Connected Wallet Scan](docs/screenshots/wallet-companion.png)`
+### 2. Interactive 7-Day Price Chart & Plain-English Safety Feed (`JUP`)
+![TrueWorth Interactive Chart and Safety Feed](docs/screenshots/02-jup-chart-safety.png)
+
+### 3. Long-Tail Token Risk Detection (`Blep` — `44/100 HIGH RISK`)
+![TrueWorth Long-Tail Token Risk View](docs/screenshots/03-longtail-risk-exit.png)
+
+### 4. Exit Simulator (`$100` / `$1K` / `$10K`) & CoinGecko / GeckoTerminal Attribution
+![TrueWorth Exit Simulator and Attribution](docs/screenshots/04-exit-simulator-attribution.png)
